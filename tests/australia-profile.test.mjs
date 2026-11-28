@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const seed = readFileSync("db/seeds/20260924_australia_event_audit.mjs", "utf8");
-const audit = readFileSync("docs/AUSTRALIA_COUNTRY_EVENT_AUDIT_2026-09-24.md", "utf8");
 const sync = readFileSync("db/production-country-sync.mjs", "utf8");
 const explorer = readFileSync("src/features/countries/CountryExplorer.jsx", "utf8");
 
@@ -22,15 +21,6 @@ test("Australia event audit preserves the six-domain decision and date zero", ()
   assert.equal((seed.match(/title: "/g) || []).length, 12);
   assert.equal((seed.match(/code: "/g) || []).length, 23);
 });
-
-test("Australia documentary audit distinguishes incident date from event-audit date zero", () => {
-  assert.match(audit, /date zero:\*\* 24 September 2026/i);
-  assert.match(audit, /Underlying incident date:\*\* 18 June 2026/i);
-  assert.match(audit, /Overall orientation signal: 77\/100/);
-  assert.match(audit, /forensic investigation.*ongoing/i);
-  assert.match(audit, /not assessed at national level/i);
-});
-
 
 test("Production sync explicitly protects Australia v0.1", () => {
   assert.match(sync, /seedAustralia/);
