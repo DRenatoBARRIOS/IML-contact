@@ -12,11 +12,11 @@ function SiteHeader({ active, home }) {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <a className={`brand${home ? " brand-home" : ""}`} href="/" aria-label="IML Health home">
+        <a className={`brand${home ? " brand-home" : ""}`} href="/" aria-labelledby="iml-brand-name">
           <span className="brand-mark" aria-hidden="true">
             <img src={logoImage} alt="" width="54" height="64" />
           </span>
-          <span className="brand-copy">
+          <span className="brand-copy" id="iml-brand-name">
             <strong>IML Health</strong>
             <span>Open Health Information Environment</span>
           </span>
@@ -235,7 +235,7 @@ function HomePage() {
         <div className="sc-grid" style={{marginTop:24}}>
           <a className="sc-card sc-card-link" href="/publications"><h3>Scientific publications</h3><p>Read the foundational and technical manuscripts, with version and review status.</p><span>Explore →</span></a>
           <a className="sc-card sc-card-link" href="/methodology"><h3>Methodology</h3><p>Six assessment domains, each evaluated on a five-level scale, supported by documented evidence.</p><span>Explore →</span></a>
-          <a className="sc-card sc-card-link" href="/research"><h3>Research & case tracers</h3><p>AMR/BMR, clinical context and institutional responsibility across system boundaries.</p><span>Explore →</span></a>
+          <a className="sc-card sc-card-link" href="/research"><h3>Research & academic opportunities</h3><p>Antimicrobial resistance, health information interoperability and administrative barriers to care. Explore opportunities for supervised academic research.</p><span>Explore →</span></a>
         </div>
       </section>
     </PageFrame>
@@ -380,7 +380,7 @@ function InteroperabilityPage() {
       />
       <section className="section interoperability-section" aria-labelledby="layers-heading">
         <div className="shell">
-          <div className="wide-heading"><div><h2 id="layers-heading">Exchange must preserve meaning and responsibility.</h2></div><p>IML treats interoperability as an end-to-end clinical and institutional capability rather than a narrow interface project.<br /><br /><small><span lang="fr">Interopérabilité open source en santé</span> · <span lang="es">Interoperabilidad de código abierto en salud</span> · <span lang="zh-Hans">开源医疗信息互操作性</span></small></p></div>
+          <div className="wide-heading"><div><h2 id="layers-heading">Exchange must preserve meaning and responsibility.</h2></div><p>IML treats interoperability as an end-to-end clinical and institutional capability rather than a narrow interface project.</p></div>
           <div className="layer-grid">{interoperabilityLayers.map(([number, title, copy]) => <article key={title}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
           <div className="information-flow" aria-label="Information flow from source systems to learning">
             <div><small>Existing sources</small><strong>EHRs · labs · registries · payers</strong></div><i>→</i>
