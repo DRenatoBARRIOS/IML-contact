@@ -3,9 +3,9 @@ export const navigation = [
   { label: "Documentation", href: "/publications", children: [
     { href: "/publications", label: "Publications" },
     { href: "/methodology", label: "Methodology" },
-    { href: "/research", label: "Research" },
     { href: "/scientific-collaboration", label: "Scientific Review" },
   ]},
+  { href: "/research", label: "Research" },
   { href: "/clinical-workspace", label: "Clinical Workspace" },
   { href: "/interoperability", label: "Interoperability" },
   { href: "/country-profiles", label: "Country Profiles" },
