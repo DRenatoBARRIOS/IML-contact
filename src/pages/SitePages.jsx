@@ -12,7 +12,7 @@ function SiteHeader({ active, home }) {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <a className={`brand${home ? " brand-home" : ""}`} href="/" aria-label="IML Health home">
+        <a className={`brand${home ? " brand-home" : ""}`} href="/" aria-label="IML Health Open Health Information Environment home">
           <span className="brand-mark" aria-hidden="true">
             <img src={logoImage} alt="" width="54" height="64" />
           </span>
