@@ -41,7 +41,8 @@ jobs:
           const browser = await chromium.launch();
           const failures = [];
           for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
-            const page = await browser.newPage({viewport});
+            const context = await browser.newContext({viewport});
+            const page = await context.newPage();
             let route = '';
             page.on('pageerror', e=>failures.push(route+': '+e.message));
             for (route of ['/', '/research','/publications','/methodology','/scientific-collaboration','/identity-trust','/clinical-workspace','/interoperability','/country-profiles','/collaborate']) {
@@ -52,7 +53,7 @@ jobs:
               console.log(JSON.stringify({route,viewport,violations:result.violations.map(v=>({id:v.id,impact:v.impact}))}));
               for (const v of result.violations) failures.push(route+': '+v.id);
             }
-            await page.close();
+            await context.close();
           }
           await browser.close();
           if(failures.length) throw new Error(failures.join('\n'));
