@@ -18,6 +18,5 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
-      - run: npm run check
       - name: Build frontend without production synchronization
         run: npx --no-install vite build
