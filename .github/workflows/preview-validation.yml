@@ -20,3 +20,40 @@ jobs:
       - run: npm ci
       - name: Build frontend without production synchronization
         run: npx --no-install vite build
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+      - name: Validate server and maintenance script syntax
+        run: |
+          find api db scripts -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
+      - name: Browser smoke checks and accessibility
+        run: |
+          npm install --no-save --package-lock=false playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+          npx --no-install vite preview --host 127.0.0.1 > /tmp/iml-preview.log 2>&1 &
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          const base = 'http://127.0.0.1:4173';
+          for (let i=0;i<30;i++) {
+            try { if ((await fetch(base)).ok) break; } catch {}
+            await new Promise(r=>setTimeout(r,1000));
+          }
+          const browser = await chromium.launch();
+          const failures = [];
+          for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
+            const page = await browser.newPage({viewport});
+            let route = '';
+            page.on('pageerror', e=>failures.push(route+': '+e.message));
+            for (route of ['/', '/research','/publications','/methodology','/scientific-collaboration','/identity-trust','/clinical-workspace','/interoperability','/country-profiles','/collaborate']) {
+              const response = await page.goto(base+route);
+              if (!response?.ok()) failures.push(route+': HTTP '+response?.status());
+              await page.locator('main').waitFor();
+              const result = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+              console.log(JSON.stringify({route,viewport,violations:result.violations.map(v=>({id:v.id,impact:v.impact}))}));
+              for (const v of result.violations) failures.push(route+': '+v.id);
+            }
+            await page.close();
+          }
+          await browser.close();
+          if(failures.length) throw new Error(failures.join('\n'));
+          JS
