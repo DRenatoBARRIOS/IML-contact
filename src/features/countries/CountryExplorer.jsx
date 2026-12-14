@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import worldCountries from "../../world-countries.json";
 import logoImage from "../../assets/iml-logo.png";
-import illinoisProfileData from "../../data/illinoisProfile.json";
 
 const MAP_WIDTH = 1000;
 const MAP_HEIGHT = 500;
@@ -61,7 +60,7 @@ async function loadCountryProfiles(signal) {
   const rows = Array.isArray(payload) ? payload : payload.countries;
   if (!Array.isArray(rows) || rows.length === 0) throw new Error("No published country profile is available.");
   return {
-    profiles: rows.map(normalizeProfile),
+    profiles: [...rows, ...asArray(payload.jurisdictions)].map(normalizeProfile),
     apiVersion: payload.api_version || "current",
   };
 }
@@ -437,7 +436,7 @@ export default function CountryExplorer() {
   }, []);
 
   const profilesByIso3 = useMemo(() => new Map(profiles.map((profile) => [profile.iso3, profile])), [profiles]);
-  const jurisdictionProfilesById = useMemo(() => new Map([["USA-IL", normalizeProfile(illinoisProfileData)]]), []);
+  const jurisdictionProfilesById = profilesByIso3;
   const features = useMemo(() => worldCountries.features.filter((feature) => !isAntarctica(feature) && featureIso3(feature) && featureIso3(feature) !== "-99"), []);
   const countryOptions = useMemo(() => Array.from(new Map(features.map((feature) => [featureIso3(feature), { iso3: featureIso3(feature), name: profilesByIso3.get(featureIso3(feature))?.name || featureName(feature) }])).values()).sort((a, b) => a.name.localeCompare(b.name)), [features, profilesByIso3]);
   const selectedFeature = features.find((feature) => featureIso3(feature) === selectedIso3);
