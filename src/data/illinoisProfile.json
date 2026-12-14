@@ -3,10 +3,10 @@
   "jurisdiction_code": "US-IL",
   "parent_iso3": "USA",
   "name": "Illinois",
-  "version": "0.1",
+  "version": "0.2",
   "status": "published",
-  "assessment_date": "2026-09-24",
-  "published_at": "2026-09-24T00:00:00.000Z",
+  "assessment_date": "2026-12-14",
+  "published_at": "2026-12-14T00:00:00.000Z",
   "evidenceLevel": "A/B mixed subnational evidence",
   "subtitle": "Independent subnational IML profile. Illinois combines broad Medicaid and public-health exchange infrastructure with fragmented statewide HIE governance and material, repeatedly documented cybersecurity and control weaknesses. Federal United States scores are not inherited.",
   "values": [
@@ -21,7 +21,8 @@
     "HealthChoice Illinois ADT provides a statewide Medicaid data-exchange platform using HL7 admission, discharge and transfer notifications, with all managed care organizations onboarded and multiple provider classes required to participate.",
     "Illinois public-health surveillance has broad hospital connectivity: IDPH reports syndromic data from all 185 acute-care hospitals, with most facilities sending near-real-time data.",
     "Illinois maintains explicit HIE privacy and opt-out protections, and provider access systems use NPI-based enrollment and individual identity proofing.",
-    "Statewide EVV aggregation and recurring ADT collaboration groups show continuing investment in operational data exchange rather than a purely policy-level framework."
+    "Statewide EVV aggregation and recurring ADT collaboration groups show continuing investment in operational data exchange rather than a purely policy-level framework.",
+    "IDPH has partnered with Ferris State University since January 2025 to extend CHARM outpatient antimicrobial stewardship analytics in Illinois. This is evidence of a documented initiative, not proof of statewide coverage."
   ],
   "watch": [
     "Illinois no longer operates the former state-run ILHIE model. The Illinois Health Information Exchange and Technology Act was repealed in 2023 and the former HIE Office was dissolved; current exchange is distributed across HFS, IDPH, federal requirements and vendor-mediated networks.",
@@ -29,7 +30,8 @@
     "The 2026 HFS compliance examination reported repeated weaknesses in cybersecurity programs and practices, inadequate IT general controls and inadequate data-protection controls.",
     "The 2026 IDPH compliance examination reported repeated cybersecurity weaknesses, including missing or incomplete risk, data-classification, backup and vulnerability-management controls during the audit period; IDPH reported establishing a cybersecurity plan effective in 2026.",
     "HFS disclosed phishing-related incidents in 2024 and 2025 affecting employee accounts and potentially exposing Medicaid or other personally identifiable information. These incidents are treated as observed security outcomes, not evidence that every Illinois health system shares the same risk.",
-    "LRN-5 is not assessed for Illinois v0.1. Public audit responses and collaboration forums demonstrate formal answerability and correction mechanisms, but they do not establish representative response times to documented external inquiries across the Illinois health-information environment."
+    "LRN-5 is not assessed for Illinois v0.1. Public audit responses and collaboration forums demonstrate formal answerability and correction mechanisms, but they do not establish representative response times to documented external inquiries across the Illinois health-information environment.",
+    "AMR clinical pathway demonstrator (under investigation): XDRO reporting excludes ESBL-producing Enterobacterales unless CRE criteria are met. CHARM documents outpatient prescribing analytics, but publicly reviewed sources do not establish linkage between urine cultures, isolate-level susceptibility, symptoms, treatment and longitudinal outcomes for multidrug-resistant E. coli in Illinois. The absence of documentary confirmation is not proof of absence of capability."
   ],
   "sources": [
     {
@@ -330,6 +332,103 @@
       ],
       "last_checked_at": "2026-09-24T19:35:00Z",
       "replacement_reason": "Replaced the HFS PDF path that failed in the user's browser with an independently verified official Illinois.gov mirror on 24 September 2026."
+    },
+    {
+      "title": "Collaboration to Harmonize Antimicrobial Registry Measures (CHARM)",
+      "publisher": "Illinois Department of Public Health",
+      "url": "https://dph.illinois.gov/topics-services/prevention-wellness/patient-safety-quality/antimicrobial-stewardship/charm-project.html",
+      "note": "IDPH documents its partnership with Ferris State University since January 2025, collecting outpatient antimicrobial-use data and providing prescribing dashboards, guideline-adherence assessment and aggregate benchmarking.",
+      "indicators": [
+        {
+          "code": "IL-TEC-05",
+          "evidence_level": "A",
+          "support_type": "partially_supports",
+          "summary": "Documents a state-supported outpatient antimicrobial stewardship data initiative.",
+          "limitation": "Does not establish statewide completeness, isolate-level susceptibility integration, or longitudinal clinical outcome linkage."
+        }
+      ],
+      "documentary_url": "https://dph.illinois.gov/topics-services/prevention-wellness/patient-safety-quality/antimicrobial-stewardship/charm-project.html",
+      "url_status": "verified",
+      "accessed_at": "2026-12-14",
+      "last_checked_at": "2026-12-14T14:29:00Z"
+    },
+    {
+      "title": "XDRO Registry – Frequently Asked Questions",
+      "publisher": "Illinois Department of Public Health / XDRO Registry",
+      "url": "https://xdro.dph.illinois.gov/help.html",
+      "note": "The registry FAQ explicitly excludes ESBL-producing Enterobacterales from reporting unless the CRE definition is met.",
+      "indicators": [
+        {
+          "code": "IL-TEC-06",
+          "evidence_level": "A",
+          "support_type": "partially_supports",
+          "summary": "Documents a defined microbiological reporting pathway and a specific limitation for non-CRE ESBL isolates.",
+          "limitation": "The reporting rule does not establish whether other systems capture non-CRE ESBL infections or follow outpatient outcomes."
+        }
+      ],
+      "documentary_url": "https://xdro.dph.illinois.gov/help.html",
+      "url_status": "verified",
+      "accessed_at": "2026-12-14",
+      "last_checked_at": "2026-12-14T14:29:00Z"
+    },
+    {
+      "title": "Outpatient antibiotic stewardship during the COVID-19 era: analysis of prescribing trends and guideline compliance",
+      "publisher": "Antimicrobial Stewardship & Healthcare Epidemiology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40765632/",
+      "publication_date": "2025-08-04",
+      "note": "Peer-reviewed CHARM analysis using outpatient EHR-derived antibiotic prescribing data.",
+      "indicators": [
+        {
+          "code": "IL-TEC-05",
+          "evidence_level": "B",
+          "support_type": "context_only",
+          "summary": "Demonstrates analytical use of CHARM prescribing data.",
+          "limitation": "Not proof of Illinois statewide implementation or microbiology-to-outcome linkage."
+        }
+      ],
+      "documentary_url": "https://pubmed.ncbi.nlm.nih.gov/40765632/",
+      "url_status": "verified",
+      "accessed_at": "2026-12-14",
+      "last_checked_at": "2026-12-14T14:29:00Z"
+    },
+    {
+      "title": "CHARM database analysis of antibiotic prescribing in urgent and non-urgent care: a retrospective study on demographic factors",
+      "publisher": "Antimicrobial Stewardship & Healthcare Epidemiology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41306705/",
+      "note": "Analysis of 161,328 antibiotic-related outpatient encounters across 93 facilities in one Michigan health system, 2021–2024.",
+      "indicators": [
+        {
+          "code": "IL-TEC-05",
+          "evidence_level": "B",
+          "support_type": "context_only",
+          "summary": "Shows encounter-level prescribing analysis in CHARM, including urinary tract infection diagnoses.",
+          "limitation": "Michigan evidence, not Illinois coverage evidence; does not establish isolate-level or longitudinal outcome linkage."
+        }
+      ],
+      "documentary_url": "https://pubmed.ncbi.nlm.nih.gov/41306705/",
+      "url_status": "verified",
+      "accessed_at": "2026-12-14",
+      "last_checked_at": "2026-12-14T14:29:00Z"
+    },
+    {
+      "title": "National Action Plan for Combating the Antimicrobial Resistance Burden, 2026–2031",
+      "publisher": "U.S. HHS / ASPE, Federal CARB Task Force",
+      "url": "https://aspe.hhs.gov/reports/carb-plan-2026",
+      "publication_date": "2026-12-02",
+      "note": "Federal Goal 2 objectives 3–5 address interoperable repositories, analytical tools and patient-outcome metadata. The plan acknowledges limitations in systematic longitudinal follow-up after resistant infections.",
+      "indicators": [
+        {
+          "code": "IL-TEC-06",
+          "evidence_level": "A",
+          "support_type": "context_only",
+          "summary": "Federal policy context for investigating outpatient AMR information continuity.",
+          "limitation": "Federal objectives are not evidence of implementation in Illinois and do not change state scores."
+        }
+      ],
+      "documentary_url": "https://aspe.hhs.gov/reports/carb-plan-2026",
+      "url_status": "verified",
+      "accessed_at": "2026-12-14",
+      "last_checked_at": "2026-12-14T14:29:00Z"
     }
   ],
   "methodology": {
@@ -337,6 +436,7 @@
     "overall_rule": "Rounded arithmetic mean of the six independent Illinois domain scores.",
     "federal_score_inheritance": false,
     "lrn5": "not_assessed",
-    "scope": "State of Illinois health-information environment; federal rules are considered only where Illinois implementation is directly evidenced."
+    "scope": "State of Illinois health-information environment; federal rules are considered only where Illinois implementation is directly evidenced.",
+    "documentary_update": "2026-12-14: AMR/CHARM/XDRO documentary extension; six domain scores retained from v0.1 pending indicator-level reassessment. Federal CARB and Michigan CHARM studies are contextual only."
   }
 }
