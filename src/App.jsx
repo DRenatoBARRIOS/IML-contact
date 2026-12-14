@@ -7,10 +7,11 @@ import {HomePage,
   CollaboratePage,
   NotFoundPage,
 } from "./pages/SitePages.jsx";
-import { PublicationsPage, MethodologyPage, ResearchPage, ScientificCollaborationPage } from "./pages/ScientificPages.jsx";
+import { PublicationsPage, MethodologyPage, ResearchPage, ScientificCollaborationPage, AMRResearchPage } from "./pages/ScientificPages.jsx";
 import IndicatorDefinitionsTable from "./components/IndicatorDefinitionsTable.jsx";
 import { LEGACY_HASHES, LEGACY_PATHS } from "./siteConfig.js";
 export const ROUTES = {
+  "/research/amr": { component: AMRResearchPage, title: "AMR Pathway Audit — IML Health", description: "Research demonstrator on outpatient multidrug-resistant E. coli infections, microbiology, treatment and clinical outcomes across healthcare systems.", canonical: "https://imlhealth.org/research/amr" },
   "/publications": { component: PublicationsPage, title: "Scientific Publications — IML Health", description: "Versioned founding and technical manuscripts with explicit scientific validation status." },
   "/methodology": { component: MethodologyPage, title: "Methodology — IML Health", description: "Six assessment domains, each evaluated on a five-level scale, with documentary evidence and independent validation." },
   "/research": { component: ResearchPage, title: "Academic Research — IML Health", description: "Independent research themes in clinical information continuity, healthcare interoperability and public-health systems." },

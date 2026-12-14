@@ -1,0 +1,72 @@
+name: IML CPRI registry ingestion
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Dry run or explicit Neon import"
+        required: true
+        default: dry-run
+        type: choice
+        options:
+          - dry-run
+          - import
+  push:
+    branches:
+      - research/amr-pathway
+    paths:
+      - ".github/workflows/cpri-registry-ingest.yml"
+      - "scripts/cpri-import-clinicaltrials.mjs"
+      - "scripts/cpri-import-clinicaltrials.test.mjs"
+permissions:
+  contents: read
+concurrency:
+  group: iml-cpri-registry-ingestion
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate extraction logic
+        run: node --test scripts/cpri-import-clinicaltrials.test.mjs
+      - name: Retrieve candidate count without database writes
+        if: github.event_name != 'workflow_dispatch' || inputs.mode == 'dry-run'
+        run: |
+          set -o pipefail
+          node scripts/cpri-import-clinicaltrials.mjs | tee cpri-extraction-report.json
+      - name: Preserve dry-run report
+        if: success() && (github.event_name != 'workflow_dispatch' || inputs.mode == 'dry-run')
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpri-extraction-report
+          path: cpri-extraction-report.json
+          retention-days: 30
+  import:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'import' && github.ref == 'refs/heads/main'
+    needs: extract
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: cpri-neon
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Import scientific records into Neon
+        env:
+          IML_CPRI_DATABASE_URL: ${{ secrets.IML_CPRI_DATABASE_URL }}
+        run: |
+          if [ -z "$IML_CPRI_DATABASE_URL" ]; then
+            echo "::error::Configure IML_CPRI_DATABASE_URL in environment cpri-neon."
+            exit 1
+          fi
+          node scripts/cpri-import-clinicaltrials.mjs --write
