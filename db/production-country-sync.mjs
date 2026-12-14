@@ -1,10 +1,11 @@
+import { applyUsaCarbEvidence, USA_CARB_URL } from "./seeds/20261214_usa_carb.mjs";
 import { seedUzbekistan } from "./seeds/20260822_uzbekistan.mjs";
 import { seedTunisia } from "./seeds/20260922_tunisia.mjs";
 import { seedAustralia } from "./seeds/20260924_australia_event_audit.mjs";
 import { applyFranceLearningResponsivenessCorrection } from "./seeds/20260901_france_learning_responsiveness.mjs";
 import { applyGermanyCyberAuditCorrection } from "./seeds/20260922_germany_cyber_audit.mjs";
 
-export const PRODUCTION_COUNTRY_SYNC_VERSION = "2026-09-24.1";
+export const PRODUCTION_COUNTRY_SYNC_VERSION = "2026-12-14.1";
 
 export function shouldRunProductionCountrySync(env = process.env) {
   return env.VERCEL_ENV === "production" && env.VERCEL_GIT_COMMIT_REF === "main";
@@ -17,6 +18,7 @@ export function shouldRunPreviewCountrySync(env = process.env) {
 export async function readRequiredCountryDataState(sql) {
   const rows = await sql`
     SELECT
+      EXISTS (SELECT 1 FROM countries c JOIN country_profiles cp ON cp.country_id=c.id JOIN country_profile_sources s ON s.profile_id=cp.id JOIN country_profile_source_indicators i ON i.source_id=s.id WHERE c.iso3='USA' AND cp.status='published' AND s.source_url=${USA_CARB_URL} AND i.indicator_code='LRN-2') AS usa_carb_ready,
       EXISTS (
         SELECT 1
         FROM countries c
@@ -209,6 +211,7 @@ export async function readRequiredCountryDataState(sql) {
 
 function requiredStateIsReady(state) {
   return Boolean(
+    state.usa_carb_ready &&
     state.australia_profile_ready &&
     state.australia_scores_ready &&
     state.australia_event_sources_ready &&
@@ -229,6 +232,10 @@ function requiredStateIsReady(state) {
 export async function ensureRequiredCountryData(sql) {
   const before = await readRequiredCountryDataState(sql);
   const actions = [];
+  if (!before.usa_carb_ready) {
+    await applyUsaCarbEvidence(sql);
+    actions.push("applyUsaCarbEvidence");
+  }
 
   if (
     !before.australia_profile_ready ||
