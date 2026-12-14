@@ -409,26 +409,6 @@
       "url_status": "verified",
       "accessed_at": "2026-12-14",
       "last_checked_at": "2026-12-14T14:29:00Z"
-    },
-    {
-      "title": "National Action Plan for Combating the Antimicrobial Resistance Burden, 2026–2031",
-      "publisher": "U.S. HHS / ASPE, Federal CARB Task Force",
-      "url": "https://aspe.hhs.gov/reports/carb-plan-2026",
-      "publication_date": "2026-12-02",
-      "note": "Federal Goal 2 objectives 3–5 address interoperable repositories, analytical tools and patient-outcome metadata. The plan acknowledges limitations in systematic longitudinal follow-up after resistant infections.",
-      "indicators": [
-        {
-          "code": "IL-TEC-06",
-          "evidence_level": "A",
-          "support_type": "context_only",
-          "summary": "Federal policy context for investigating outpatient AMR information continuity.",
-          "limitation": "Federal objectives are not evidence of implementation in Illinois and do not change state scores."
-        }
-      ],
-      "documentary_url": "https://aspe.hhs.gov/reports/carb-plan-2026",
-      "url_status": "verified",
-      "accessed_at": "2026-12-14",
-      "last_checked_at": "2026-12-14T14:29:00Z"
     }
   ],
   "methodology": {
@@ -437,6 +417,6 @@
     "federal_score_inheritance": false,
     "lrn5": "not_assessed",
     "scope": "State of Illinois health-information environment; federal rules are considered only where Illinois implementation is directly evidenced.",
-    "documentary_update": "2026-12-14: AMR/CHARM/XDRO documentary extension; six domain scores retained from v0.1 pending indicator-level reassessment. Federal CARB and Michigan CHARM studies are contextual only."
+    "documentary_update": "2026-12-14: AMR/CHARM/XDRO documentary extension; six domain scores retained from v0.1 pending indicator-level reassessment. Michigan CHARM studies are contextual only. Federal CARB evidence belongs to the national USA profile."
   }
 }
