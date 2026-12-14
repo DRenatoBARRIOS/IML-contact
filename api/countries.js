@@ -216,6 +216,105 @@ export async function GET() {
       ORDER BY c.name_en;
     `;
 
+    const jurisdictions = await sql`
+      SELECT
+        parent.iso3 || '-' || split_part(gi.value, '-', 2) AS iso3,
+        gi.value AS jurisdiction_code,
+        parent.iso3 AS parent_iso3,
+        g.canonical_name AS name,
+
+        COALESCE(cp.version_label, cp.version::text) AS version,
+        cp.subtitle,
+        cp.assessment_date,
+        cp.published_at,
+
+        COALESCE(
+          (
+            SELECT json_agg(s.score ORDER BY d.display_order)
+            FROM country_profile_scores s
+            JOIN iml_domains d
+              ON d.code = s.domain_code
+            WHERE s.profile_id = cp.id
+          ),
+          '[]'::json
+        ) AS values,
+
+        COALESCE(
+          (
+            SELECT json_agg(n.note_text ORDER BY n.display_order)
+            FROM country_profile_notes n
+            WHERE n.profile_id = cp.id
+              AND n.note_type = 'strength'
+          ),
+          '[]'::json
+        ) AS strengths,
+
+        COALESCE(
+          (
+            SELECT json_agg(n.note_text ORDER BY n.display_order)
+            FROM country_profile_notes n
+            WHERE n.profile_id = cp.id
+              AND n.note_type = 'watch'
+          ),
+          '[]'::json
+        ) AS watch,
+
+        COALESCE(
+          (
+            SELECT json_agg(
+              json_build_object(
+                'title', s.title,
+                'publisher', s.publisher,
+                'url',
+                CASE
+                  WHEN s.url_status IN ('verified', 'redirected')
+                    THEN s.public_url
+                  ELSE NULL
+                END,
+                'url_status', COALESCE(s.url_status, 'unverified'),
+                'documentary_url', s.source_url,
+                'last_checked_at', s.last_checked_at,
+                'replacement_reason', s.replacement_reason,
+                'publication_date', s.publication_date,
+                'accessed_at', s.accessed_at,
+                'note', s.evidence_note,
+                'indicators',
+                COALESCE(
+                  (
+                    SELECT json_agg(
+                      json_build_object(
+                        'code', i.indicator_code,
+                        'evidence_level', i.evidence_level,
+                        'support_type', i.support_type,
+                        'summary', i.evidence_summary,
+                        'limitation', i.limitation_note
+                      )
+                      ORDER BY i.indicator_code
+                    )
+                    FROM country_profile_source_indicators i
+                    WHERE i.source_id = s.id
+                  ),
+                  '[]'::json
+                )
+              )
+              ORDER BY s.id
+            )
+            FROM country_profile_sources s
+            WHERE s.profile_id = cp.id
+          ),
+          '[]'::json
+        ) AS sources
+
+      FROM country_profiles cp
+      JOIN geo_entities g ON g.id = cp.geo_entity_id
+      JOIN geo_identifiers gi ON gi.entity_id = g.id AND gi.scheme = 'ISO_3166_2' AND gi.is_primary
+      JOIN geo_relations gr ON gr.from_entity_id = g.id AND (gr.valid_to IS NULL OR gr.valid_to >= CURRENT_DATE)
+      JOIN geo_relation_types rt ON rt.id = gr.relation_type_id AND rt.code = 'administrative_part_of'
+      JOIN countries parent ON parent.geo_entity_id = gr.to_entity_id AND parent.is_active
+      WHERE cp.country_id IS NULL AND cp.status = 'published' AND g.status = 'active'
+      ORDER BY g.canonical_name;
+    `;
+
     const enrichedCountries = countries.map((country) => {
       if (String(country.iso3 || "").toUpperCase() !== "FRA") return country;
 
@@ -244,6 +343,7 @@ export async function GET() {
       {
         count: enrichedCountries.length,
         countries: enrichedCountries,
+        jurisdictions,
       },
       {
         status: 200,
