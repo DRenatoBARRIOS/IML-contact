@@ -67,6 +67,10 @@
     {
       "source": "/scientific-collaboration",
       "destination": "/index.html"
+    },
+    {
+      "source": "/research/amr",
+      "destination": "/index.html"
     }
   ]
 }
