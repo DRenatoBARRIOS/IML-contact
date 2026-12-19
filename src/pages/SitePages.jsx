@@ -230,12 +230,12 @@ function HomePage() {
       <section className="sc-shell" aria-labelledby="iml-scientific-heading">
         <div className="sc-intro"><p className="sc-kicker">Scientific programme</p>
           <h2 id="iml-scientific-heading">A framework for studying health information ecosystems.</h2>
-          <p className="sc-lede">IML begins with health, evidence and accountable information pathways. The Open Clinical Workspace is one implementation path, not the whole research programme.</p>
+          <p className="sc-lede">IML begins with health, evidence and accountable information pathways. Its research examines what becomes visible in randomised studies, what remains reconstructible in routine care, and whether interoperability makes information usable in practice. The Open Clinical Workspace is one implementation path, not the whole research programme.</p>
         </div>
         <div className="sc-grid" style={{marginTop:24}}>
           <a className="sc-card sc-card-link" href="/publications"><h3>Scientific publications</h3><p>Read the foundational and technical manuscripts, with version and review status.</p><span>Explore →</span></a>
-          <a className="sc-card sc-card-link" href="/methodology"><h3>Methodology</h3><p>Six assessment domains, each evaluated on a five-level scale, supported by documented evidence.</p><span>Explore →</span></a>
-          <a className="sc-card sc-card-link" href="/research"><h3>Research & academic opportunities</h3><p>Antimicrobial resistance, health information interoperability and administrative barriers to care. Explore opportunities for supervised academic research.</p><span>Explore →</span></a>
+          <a className="sc-card sc-card-link" href="/methodology"><h3>Methodology</h3><p>Six assessment domains and harmonised research protocols distinguish documentary evidence from measured clinical information capabilities.</p><span>Explore →</span></a>
+          <a className="sc-card sc-card-link" href="/research"><h3>Research & academic opportunities</h3><p>Scientific information invisibility, trial reporting, clinical reconstruction, harms, antimicrobial resistance and care continuity. Explore the research programme.</p><span>Explore →</span></a>
         </div>
       </section>
     </PageFrame>
@@ -380,9 +380,9 @@ function InteroperabilityPage() {
       />
       <section className="section interoperability-section" aria-labelledby="layers-heading">
         <div className="shell">
-          <div className="wide-heading"><div><h2 id="layers-heading">Exchange must preserve meaning and responsibility.</h2></div><p>IML treats interoperability as an end-to-end clinical and institutional capability rather than a narrow interface project.</p></div>
+          <div className="wide-heading"><div><h2 id="layers-heading">Exchange must preserve meaning and responsibility.</h2></div><p>IML treats interoperability as an end-to-end clinical and institutional capability rather than a narrow interface project. Operational interoperability must be demonstrated by successful, authorised retrieval, linkage, semantic preservation and use, with explicit denominators and unresolved cases.</p></div>
           <div className="layer-grid">{interoperabilityLayers.map(([number, title, copy]) => <article key={title}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
-          <div className="information-flow" aria-label="Information flow from source systems to learning">
+          <p><a href="/research#information-visibility">See the proposed tests of clinical information reconstructibility →</a></p><div className="information-flow" aria-label="Information flow from source systems to learning">
             <div><small>Existing sources</small><strong>EHRs · labs · registries · payers</strong></div><i>→</i>
             <div><small>Trust layer</small><strong>Identity · consent · terminology</strong></div><i>→</i>
             <div><small>Clinical use</small><strong>Workspace · public health</strong></div><i>→</i>
@@ -538,3 +538,4 @@ export {
   CollaboratePage,
   NotFoundPage,
 };
+
