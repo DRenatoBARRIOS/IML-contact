@@ -30,11 +30,11 @@ The clinical project exposes `iml_pathway.event_link`, clinical-event and timeli
 
 The `iml_study` research metadata schema was migrated on Neon research branch `preview/research/h1-h3-manuscripts-site-20270101` (`br-patient-waterfall-zaphim6s`), after running and qualifying it on a separate child test branch (`br-fancy-grass-za3mo0eo`).
 
-Nine tables, four guard functions and six triggers are installed. RLS is active and forced on all nine relations, with no app policies or access grants. The site preview contains no new research data; its new protocol, E*, C and run tables are empty. Existing empirical measurements and CPRI entities were neither overwritten nor reinterpreted. A Neon schema comparison between test and preview returned no differences.
+Ten tables, eight guard functions and ten triggers are installed, including reference_snapshot and a composite reference-version binding for evaluation_run. RLS is active and forced on all ten relations, with no app policies or access grants. The site preview contains no new research data; its new protocol, E*, C and run tables are empty. Existing empirical measurements and CPRI entities were neither overwritten nor reinterpreted. A Neon schema comparison between test and preview returned no differences.
 
-The synthetic test suite successfully verified creation of five arms, distinct states of C and nonlink sampling, plus constraint and foreign-key rejection, C/E* freeze protection and reviewer append-only logic. Initial test defects were corrected before qualification. The existing `iml_vercel_prod` and `iml_cpri_import` roles were denied access. The administrative owner has `BYPASSRLS`, so privilege and audit controls remain important.
+The synthetic test suite successfully verified creation of five arms, distinct states of C and nonlink sampling, plus constraint and foreign-key rejection, whole-reference C/E* freeze protection and reviewer append-only logic. Each campaign is now linked to an exact C snapshot. Attempts to freeze without a reference, use a reference from another event frame or mark a campaign REVIEWED against an unfrozen assigned C were rejected. Initial test defects were corrected before qualification. The existing `iml_vercel_prod` and `iml_cpri_import` roles were denied access. The administrative owner has `BYPASSRLS`, so privilege and audit controls remain important.
 
-The reproducible SQL and detailed test report are available under `docs/preview/IML_STUDY_H1_H2_H3_PREVIEW_SCHEMA_20270101.sql` and `docs/preview/IML_STUDY_H1_H2_H3_NEON_VALIDATION_20270101.md`.
+The reproducible SQL and test reports are available under `docs/preview/`, including `IML_STUDY_H1_H2_H3_PREVIEW_SCHEMA_20270101.sql`, `IML_STUDY_C_SNAPSHOT_HARDENING_20270101.sql`, `IML_STUDY_C_VERSION_BINDING_20270101.sql`, and their qualification documents.
 
 ## Decision and remaining gaps
 
