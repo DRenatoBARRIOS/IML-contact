@@ -26,8 +26,16 @@ The clinical project exposes `iml_pathway.event_link`, clinical-event and timeli
 | S0/S1/S2 errors | No dedicated research error incident found | Aggregate incident metadata; intercepted and accepted separated |
 | Measurement and external validation | Existing empirical tables exist | Preserve them, link rather than duplicate, do not claim independent validation without independent reviewers |
 
-## Migration recommendation
-Design a **new research development-branch-only** metadata namespace `iml_study` for protocol, event frame, source manifest, evaluation run, reference assessment, review decision, nonlink sampling, error incident and links to existing empirical measurements. This is a draft logical contract; it is **not deployed**. No public patient-level data or source-to-person map. Deny by default until least-privilege app roles, RLS tests, identity policy and privacy review are approved. Evaluate schema constraints and rollback with synthetic data on an isolated branch before applying anywhere. Placement under `docs/proposals` prevents accidental treatment as an automatic migration.
+## Preview migration and qualification
 
-## Gate and conclusion
-Scientific definition completed; read-only inventory completed. Not established: reference C independence, H1–H3 empirical effects, clinical-safety performance, source access rights, or security of a new deployed schema. **No production migration, no clinical data write, and no release authorisation.**
+The `iml_study` research metadata schema was migrated on Neon research branch `preview/research/h1-h3-manuscripts-site-20270101` (`br-patient-waterfall-zaphim6s`), after running and qualifying it on a separate child test branch (`br-fancy-grass-za3mo0eo`).
+
+Nine tables, four guard functions and six triggers are installed. RLS is active and forced on all nine relations, with no app policies or access grants. The site preview contains no new research data; its new protocol, E*, C and run tables are empty. Existing empirical measurements and CPRI entities were neither overwritten nor reinterpreted. A Neon schema comparison between test and preview returned no differences.
+
+The synthetic test suite successfully verified creation of five arms, distinct states of C and nonlink sampling, plus constraint and foreign-key rejection, C/E* freeze protection and reviewer append-only logic. Initial test defects were corrected before qualification. The existing `iml_vercel_prod` and `iml_cpri_import` roles were denied access. The administrative owner has `BYPASSRLS`, so privilege and audit controls remain important.
+
+The reproducible SQL and detailed test report are available under `docs/preview/IML_STUDY_H1_H2_H3_PREVIEW_SCHEMA_20270101.sql` and `docs/preview/IML_STUDY_H1_H2_H3_NEON_VALIDATION_20270101.md`.
+
+## Decision and remaining gaps
+
+**Database-schema validation: PASS on PREVIEW, not a production authorisation.** No migration in Neon production, no IMLCare clinical writes, no patient data copied. The full adversarial study, application access policies, legal/ethical authorisations, external blinded adjudication and statistically powered H1–H3 empirical validation have not yet been performed. The draft GitHub PR remains in PREVIEW and must not be merged without explicit approval.
