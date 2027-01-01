@@ -47,3 +47,15 @@ Neon schema diff between isolated qualification branch and research PREVIEW retu
 **Decision:** Validated for isolated PREVIEW database metadata infrastructure. Not validated for clinical use or production promotion.
 
 **Reproducible change:** [preview SQL hardening](IML_STUDY_C_SNAPSHOT_HARDENING_20270101.sql).
+
+## Additional qualification: explicit reference-version binding
+
+A further reproducibility review identified ambiguity in the original evaluation runs: a frozen C reference might be present for a frame, but the campaign did not identify **which C version** determined its result.
+
+**Implemented on PREVIEW:** `evaluation_run.reference_snapshot_id`, a composite foreign key `(frame_id, reference_snapshot_id)` to `reference_snapshot(frame_id,id)`, and a stronger run-state trigger. The run can be created as PLANNED without a C pointer, but cannot become FROZEN without it; the pointer and other method inputs cannot change after freeze. A transition to REVIEWED requires **the exact referenced C snapshot** to have state FROZEN, not merely another C version belonging to the same event frame.
+
+**Qualification tests (isolated synthetic branch `br-broad-resonance-zayqybc1`):** seven positive/negative run-lifecycle checks passed. Specifically, freezing without C was rejected; freezing/executing/reviewing a run with the specified frozen C succeeded; freezing/executing with a specified DRAFT C succeeded, but marking it REVIEWED was rejected despite another C version being frozen for the same E* frame. A separate cross-frame reference was rejected with composite-FK error SQLSTATE 23503.
+
+The new SQL is archived at `docs/preview/IML_STUDY_C_VERSION_BINDING_20270101.sql`. The same change was applied on Neon research PREVIEW `br-patient-waterfall-zaphim6s`, with **no schema differences** compared with the qualifying test branch. The PREVIEW study tables remain empty: 0 snapshots, 0 runs, 0 C assertions, and 0 H1–H3 observations. Existing records remain 220 measurements, 12 validations, and 12 CPRI requirements. The production research branch still does not contain `iml_study`.
+
+No real patient events, production permissions, independent expert adjudication or clinical conclusions were introduced.
