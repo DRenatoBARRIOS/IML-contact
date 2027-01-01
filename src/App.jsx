@@ -12,9 +12,9 @@ import IndicatorDefinitionsTable from "./components/IndicatorDefinitionsTable.js
 import { LEGACY_HASHES, LEGACY_PATHS } from "./siteConfig.js";
 export const ROUTES = {
   "/research/amr": { component: AMRResearchPage, title: "AMR Pathway Audit — IML Health", description: "Research demonstrator on outpatient multidrug-resistant E. coli infections, microbiology, treatment and clinical outcomes across healthcare systems.", canonical: "https://imlhealth.org/research/amr" },
-  "/publications": { component: PublicationsPage, title: "Scientific Publications — IML Health", description: "Versioned founding and technical manuscripts with explicit scientific validation status." },
-  "/methodology": { component: MethodologyPage, title: "Methodology — IML Health", description: "Six assessment domains, each evaluated on a five-level scale, with documentary evidence and independent validation." },
-  "/research": { component: ResearchPage, title: "Academic Research — IML Health", description: "Independent research themes in clinical information continuity, healthcare interoperability and public-health systems." },
+  "/publications": { component: PublicationsPage, title: "Scientific Publications — IML Health", description: "Current founding, technical and H1–H3 methodological manuscripts, with explicit scientific validation status." },
+  "/methodology": { component: MethodologyPage, title: "Methodology — IML Health", description: "Six assessment domains and an event-anchored H1–H3 method with E*, blinded reference C and explicit evidence limits." },
+  "/research": { component: ResearchPage, title: "Academic Research — IML Health", description: "Independent research themes, including event-anchored clinical information loss and reconstructibility, in healthcare interoperability and public health." },
   "/scientific-collaboration": { component: ScientificCollaborationPage, title: "Scientific Collaboration — IML Health", description: "Independent scientific review and methodology collaboration." },
   "/": {
     component: HomePage,
