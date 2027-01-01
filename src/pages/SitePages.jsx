@@ -233,8 +233,8 @@ function HomePage() {
           <p className="sc-lede">IML begins with health, evidence and accountable information pathways. Its research examines what becomes visible in randomised studies, what remains reconstructible in routine care, and whether interoperability makes information usable in practice. The Open Clinical Workspace is one implementation path, not the whole research programme.</p>
         </div>
         <div className="sc-grid" style={{marginTop:24}}>
-          <a className="sc-card sc-card-link" href="/publications"><h3>Scientific publications</h3><p>Read the foundational and technical manuscripts, with version and review status.</p><span>Explore →</span></a>
-          <a className="sc-card sc-card-link" href="/methodology"><h3>Methodology</h3><p>Six assessment domains and harmonised research protocols distinguish documentary evidence from measured clinical information capabilities.</p><span>Explore →</span></a>
+          <a className="sc-card sc-card-link" href="/publications"><h3>Scientific publications</h3><p>Read the current Founding Manuscript, Technical Manuscript and H1–H3 methodology article, with explicit scientific status.</p><span>Explore →</span></a>
+          <a className="sc-card sc-card-link" href="/methodology"><h3>Methodology</h3><p>Six assessment domains plus E*, independent reference C and H1–H3 comparisons distinguish evidence from unverified capability.</p><span>Explore →</span></a>
           <a className="sc-card sc-card-link" href="/research"><h3>Research & academic opportunities</h3><p>Scientific information invisibility, trial reporting, clinical reconstruction, harms, antimicrobial resistance and care continuity. Explore the research programme.</p><span>Explore →</span></a>
         </div>
       </section>
