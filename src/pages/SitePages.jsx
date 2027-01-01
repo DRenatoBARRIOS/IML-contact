@@ -196,7 +196,7 @@ function HomePage() {
           <div className="hero-copy">
             <h1>Health information should illuminate care — not fragment it.</h1>
             <p className="hero-lede">
-              An open clinical workspace and an integration layer for systems that must cooperate without losing clinical meaning.
+              IML Health studies the loss, recoverability and use of clinical information. Its event-anchored H1–H3 framework proposes an independent source frame E*, a blinded adjudicated reference C and comparative testing of existing methods and AI, without assuming clinical results.
             </p>
             <div className="hero-paths" aria-label="Two complementary paths">
               <a className="path-card" href="/clinical-workspace">
