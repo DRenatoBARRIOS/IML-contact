@@ -61,6 +61,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/research/us-carb-2026-2031",
+      "destination": "/index.html"
+    },
+    {
       "source": "/research",
       "destination": "/index.html"
     },
