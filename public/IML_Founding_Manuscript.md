@@ -1453,6 +1453,46 @@ S0 denotes a material false or invented person, episode, specimen, isolate/AST, 
 The accompanying methods paper, *Measuring Health Information Loss and Clinical Reconstructibility: An Event-Anchored Framework for Evaluating the Incremental Value of Artificial Intelligence*, specifies the prospective validation protocol. Independent external peer review and empirical hypothesis confirmation remain outstanding.
 
 
+## 5.14 A Documentary Comparison: U.S. CARB Action Plan 2026–2031 and Event-Level Information Continuity
+
+The **National Action Plan for Combating the Antimicrobial Resistance Burden, 2026–2031**, prepared by the U.S. federal CARB Task Force and published by the Office of the Assistant Secretary for Planning and Evaluation (ASPE/HHS) in December 2026, provides a pertinent source for testing IML's distinction between **policy priorities, observed surveillance outputs, documented information pathways and validated clinical outcomes**. The plan is explicitly organised around five One Health strategic goals. Its list of **21 indicators** (original report, pp. 11–12) should not be confused with a registry of 21 patient-level clinical pathways.
+
+### 5.14.1 What the 21 indicators measure
+
+The indicator set is heterogeneous and legitimately includes **human population health burden**, not merely counts of administrative activity: indicators 1–2 concern human AMR-attributable deaths and infections, and indicator 7 concerns healthcare-associated infections, including those without in-vitro resistance. The plan also measures surveillance and susceptibility outputs (3–6); the appropriateness of **antibiotic prescriptions for respiratory conditions** (8); veterinary antimicrobial sales/distribution (9); regulatory approvals for human/animal therapeutics, biologics and diagnostics (10–15); supported clinical research (16); and international assistance, communication, awards, publications and diplomatic engagements (17–21).
+
+Four examples illustrate why **unit of observation** must be preserved:
+
+- **Indicator 5** counts numbers and types of human bacterial and fungal isolates tested for resistance by government-supported networks. An isolate count does not, by itself, enumerate all eligible urine-culture specimens, including negative cultures, in a defined outpatient catchment.
+- **Indicator 8** reports the percentage of clinically appropriate antibiotic prescriptions for *respiratory conditions*. It does not claim a laboratory-linked appropriateness denominator for urinary *E. coli* infections or demonstrate dispensing, adherence or outcome.
+- **Indicator 14** counts 510(k) clearances of novel infectious-disease diagnostic devices for human care; it does not directly measure the availability, timeliness, review or patient-level impact of the resulting diagnostic reports.
+- **Indicator 16** counts supported research studies, including clinical trials, designed to improve AMR patient outcomes. A study being supported is not equivalent to verified longitudinal outcomes in routine care.
+
+The official plan itself recognises the boundary: it explains that its indicators do not cover all relevant outcomes and specifically observes that **long-term patient health outcomes following resistant infection are not systematically tracked in a longitudinal manner** (p. 5). This is a declared **national measurement priority and limitation**, not proof that no American hospital, laboratory or research network can link individual records. Its Goal 2, objectives 3–5, calls for timely interoperable repositories, computational standards and patient-outcome metadata. Goal 3, objective 3, supports research on the influence of diagnostics on outcomes and antimicrobial prescribing (p. 8). These are prospective commitments, not independent evidence that a source-to-decision pathway is already reconstructible.
+
+### 5.14.2 The precise research gap
+
+**Documentary assessment:** none of the 21 indicators, *as currently worded in the plan*, specifies a rate of correct, temporally valid reconstruction across the complete chain of **eligible specimen → culture → organism/isolate → susceptibility testing → release and availability → clinical review → prescription → dispensing, where known → follow-up and outcome**, measured against a reference independent of the receiving information system. The proposed ASPE dashboard may later supply definitions and underlying sources that are not established by the indicator list alone.
+
+It follows that the question is **not** whether national surveillance is valuable: it demonstrably addresses critical burden and infrastructure questions. Rather, a missing denominator, an uncertain association or a result received after a decision cannot be distinguished solely by counting published isolates, approved devices or funded trials. In the first urinary-culture case study, IML must additionally distinguish symptomatic UTI from asymptomatic bacteriuria and prespecified pregnancy strata, with clinically applicable treatment and outcomes.
+
+### 5.14.3 H1–H3 as complementary, falsifiable measures
+
+**H1 (unflagged event losses):** use an independently documented E* source frame of all eligible urine cultures, including negative cultures, and ask which verified missing or misrepresented events were **not** already flagged by prespecified internal controls. Indicator 5 may provide surveillance context, but cannot be treated as the E* denominator without source-level coverage evidence.
+
+**H2 (incremental source-access benefit):** assess the paired improvement in exact clinical-pathway reconstruction under additional **authorised** source access (B-D vs A-D) using identical conventional reconstruction logic, a frozen C reference and the same decision checkpoint. The goals of the national plan provide policy relevance, not the result of this experiment.
+
+**H3 (incremental AI benefit subject to safety):** compare AI-assisted and strong conventional methods under identical source access (B-M vs B-D); register false matches, missed pairs beyond blocking, abstentions, reviewer burden and accepted clinically consequential S0 errors. No federal CARB indicator is itself a measured AI-vs-non-AI event-reconstruction trial.
+
+For all hypotheses, disclose **the proportion of E* eligible events for which C is adjudicable**, provenance overlap, unknowns, temporal availability and clinical-error uncertainty. No country score or scientific inference should be based on the existence of a policy instrument alone.
+
+### 5.14.4 Reproducible interpretation and institutional correspondence
+
+The **full source-by-source mapping of indicators 1–21**, including what each principally counts, limitations and a proposed supplementary measurement grid, is published with this manuscript as **IML U.S. CARB 2026–2031: 21-Indicator Documentary Mapping** (`/IML_US_CARB_2026_2031_21_Indicator_Analysis.md`). It is a source-grounded **IML methodological interpretation**, not an official HHS indicator specification, a population-level estimate, an approved partnership or an assessment of an operational dashboard.
+
+The plan's own correspondence address is **carbplan@hhs.gov** (p. 15). Scientific correspondence may seek clarification of future indicator data-source definitions, urine-culture source-frame denominators, missingness, temporal laboratory-to-treatment linkage and the feasibility of longitudinal clinical outcomes; no identifiable patient data are required for an initial enquiry.
+
+
 # PART VI
 
 ## Demonstrator: Antimicrobial Resistance and Multidrug-
@@ -2548,6 +2588,7 @@ The proposed increment is the combination of these tasks within the broad ecosys
 - [R16] Tellerman J et al. Distinct individual and community-level drivers of ESBL-producing Enterobacterales urinary tract infections. Infect Control Hosp Epidemiol 2026. https://doi.org/10.1017/ice.2026.10516
 - [R17] FDA. Real-World Data: Assessing Electronic Health Records and Medical Claims Data to Support Regulatory Decision-Making for Drug and Biological Products, 2024. https://www.fda.gov/regulatory-information/search-fda-guidance-documents/real-world-data-assessing-electronic-health-records-and-medical-claims-data-support-regulatory
 - [R18] Benchimol EI et al. The RECORD Statement. PLoS Med 2015;12:e1001885. https://doi.org/10.1371/journal.pmed.1001885
+- [R19] U.S. Federal CARB Task Force. National Action Plan for Combating the Antimicrobial Resistance Burden, 2026–2031. ASPE, U.S. HHS, December 2026. https://aspe.hhs.gov/reports/carb-plan-2026 (indicators pp. 11–12; limitations p. 5; Goal 2 pp. 8 and 3 p. 8).
 
 ### Territorial source references (December exploratory comparison)
 
