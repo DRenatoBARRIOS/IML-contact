@@ -235,6 +235,7 @@ function HomePage() {
         <div className="sc-grid" style={{marginTop:24}}>
           <a className="sc-card sc-card-link" href="/publications"><h3>Scientific publications</h3><p>Read the current Founding Manuscript, Technical Manuscript and H1–H3 methodology article, with explicit scientific status.</p><span>Explore →</span></a>
           <a className="sc-card sc-card-link" href="/methodology"><h3>Methodology</h3><p>Six assessment domains plus E*, independent reference C and H1–H3 comparisons distinguish evidence from unverified capability.</p><span>Explore →</span></a>
+          <a className="sc-card sc-card-link" href="/research/us-carb-2026-2031"><h3>U.S. AMR policy: 21 indicators</h3><p>What the 2026–2031 CARB Action Plan counts, and what remains a separate question for H1–H3 clinical information reconstruction.</p><span>Explore →</span></a>
           <a className="sc-card sc-card-link" href="/research"><h3>Research & academic opportunities</h3><p>Scientific information invisibility, trial reporting, clinical reconstruction, harms, antimicrobial resistance and care continuity. Explore the research programme.</p><span>Explore →</span></a>
         </div>
       </section>
