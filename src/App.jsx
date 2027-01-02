@@ -8,9 +8,11 @@ import {HomePage,
   NotFoundPage,
 } from "./pages/SitePages.jsx";
 import { PublicationsPage, MethodologyPage, ResearchPage, ScientificCollaborationPage, AMRResearchPage } from "./pages/ScientificPages.jsx";
+import CARBPlanPage from "./pages/CARBPlanPage.jsx";
 import IndicatorDefinitionsTable from "./components/IndicatorDefinitionsTable.jsx";
 import { LEGACY_HASHES, LEGACY_PATHS } from "./siteConfig.js";
 export const ROUTES = {
+  "/research/us-carb-2026-2031": { component: CARBPlanPage, title: "U.S. CARB 2026–2031: 21-Indicator Analysis — IML Health", description: "Independent documentary comparison of 21 U.S. federal AMR indicators with IML hypotheses H1–H3; policy indicators versus clinical information continuity." },
   "/research/amr": { component: AMRResearchPage, title: "AMR Pathway Audit — IML Health", description: "Research demonstrator on outpatient multidrug-resistant E. coli infections, microbiology, treatment and clinical outcomes across healthcare systems.", canonical: "https://imlhealth.org/research/amr" },
   "/publications": { component: PublicationsPage, title: "Scientific Publications — IML Health", description: "Current founding, technical and H1–H3 methodological manuscripts, with explicit scientific validation status." },
   "/methodology": { component: MethodologyPage, title: "Methodology — IML Health", description: "Six assessment domains and an event-anchored H1–H3 method with E*, blinded reference C and explicit evidence limits." },
