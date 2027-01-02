@@ -105,4 +105,50 @@ Version-sensitive references include Weiskopf and Weng (2013) on EHR quality, Ka
 
 The independent accompanying research paper is *Measuring Health Information Loss and Clinical Reconstructibility: An Event-Anchored Framework for Evaluating the Incremental Value of Artificial Intelligence*. It is a prospective methodological proposal. Any independent review and clinical evaluation are separate future research activities.
 
+## 12. U.S. CARB 2026–2031 as a Documentary Benchmark for Research Data Contracts
+
+### 12.1 Source and coverage
+
+The federal CARB 2026–2031 Action Plan, issued by ASPE/HHS in December 2026, has **five One Health goals** and **21 priority indicators** (pp. 11–12). Its own narrative says the indicators do not cover all relevant outcomes and explicitly highlights the lack of systematic longitudinal tracking of some long-term patient outcomes after resistant infections (p. 5). Goal 2, objectives 3–5, describes desired interoperability, computational analysis and high-quality patient-outcome metadata. Goal 3, objective 3, proposes study of diagnostic effects on clinical outcomes and prescribing (p. 8). These are documentary policy statements, not measured interoperability results.
+
+The full reproducible 21-item indicator matrix is supplied at `/IML_US_CARB_2026_2031_21_Indicator_Analysis.md` and linked from the IML research page. **Official plan indicators are not IML H1–H3 outcomes.** In particular, human AMR death counts (1), human resistant infection counts (2) and hospital HAI counts (7) are health-burden observations, not merely administrative outputs. Human isolate testing counts (5) are a possible laboratory coverage input; respiratory prescription appropriateness (8) does not specify UTI care; regulatory diagnostic clearances (14) do not prove tests are used at decision time; and supported clinical research studies (16) do not prove longitudinal real-world follow-up.
+
+### 12.2 A documentary indicator contract, not an inferred database result
+
+For each U.S. CARB indicator, a comparative research registry *could* preserve the following fields without inventing their values:
+
+| Contract field | Definition and rule |
+| --- | --- |
+| `indicator_id` | Official integer 1–21, never renumbered by IML. |
+| `title_original` / `iml_paraphrase` | Official wording and separately identified scientific shorthand. |
+| `document_ref` / `page_no` | Dated ASPE/HHS source, PDF pp. 11–12. |
+| `sector` / `unit` | Human, animal, food, plant, environment, funding etc.; person, infection, isolate, prescription, authorization, study or engagement. |
+| `period` / `catchment` | Observed reporting time and source geographic/organisational coverage, **UNKNOWN until documented**. |
+| `numerator` / `denominator` | Exact published values and eligibility rules, when available. Indicator labels alone do not supply them. |
+| `source_register` / `ascertainment` | Underlying program/data source and record capture evidence, where permitted. |
+| `linkage` / `timeliness` | Whether patient/specimen/isolate/AST/therapy/outcome associations and decision-time availability are verifiable. |
+| `uncertainty` / `limitations` | Reported missingness, comparability restrictions and whether a link was never assessed. |
+| `evidence_status` | Distinguish POLICY_DEFINED, SOURCE_DOCUMENTED, MEASURED and EXTERNALLY_VALIDATED; do not infer states from federal branding. |
+
+This proposed registry is a **logical specification only**. No `CARB` data table, API integration, population estimate or H1–H3 observation has been inserted into Neon. Do not silently substitute ordinal national maturity scores for absent numerators.
+
+### 12.3 Proposed testing sequence
+
+**Step A, documentary:** lock the exact 21 indicator definitions and the eventual dashboard specifications with publication date, source and version. Request clarification from ASPE on program-level units, reporting coverage, source denominators and missing-data definitions. An unanswered enquiry is UNKNOWN, not a negative result.
+
+**Step B, independent E*:** for a permitted microbiology catchment, define the independently accessible urine-culture accession source frame including **negative cultures**, period and coverage; do not reuse the official count of *isolates tested* as though it were all eligible urine specimens. Keep event/specimen/person/isolate denominators separate.
+
+**Step C, C adjudication:** define a frozen, blinded and versioned reference for clinically applicable pathways with source authority, disputed relations and temporal availability. Record C-evaluable fraction over E* before comparing systems. Correct lab transmission is not proof of clinical receipt or review.
+
+**Step D, factorial comparisons:** perform A-D versus B-D to estimate additional authorised-source contribution (H2); B-D versus B-M to estimate incremental AI contribution (H3); and compare H1 unflagged event losses against a locked baseline control. Use identical patient eligibility and decision checkpoints, statistically justified samples, accepted S0 limits, sampled nonlinks and uncertainty. This is future study logic, not an ASPE-endorsed federal indicator.
+
+**Step E, publication:** report separately official national AMR indicators, observed information reconstruction outcomes and unresolved data gaps. Avoid extrapolating one laboratory network to all states or rating entire countries on the evidence of a published strategy.
+
+### 12.4 Operational boundaries
+
+IML Health's dedicated `iml_study` schema is qualified on the **Neon research PREVIEW** branch for synthetic data-metadata integrity only. Its existence does not establish that the U.S. CARB dashboard is ingested or that any CARB indicator has been measured by IML. The source-reconciliation or eventual evaluation of patient-level pathways requires independent permission, privacy review and expert adjudication; no live clinical records are read or written by this documentary assessment.
+
+**Source:** Federal Task Force on Combating the Antimicrobial Resistance Burden. *National Action Plan for Combating the Antimicrobial Resistance Burden, 2026–2031*. ASPE/HHS, December 2026. https://aspe.hhs.gov/reports/carb-plan-2026. Official correspondence address (PDF p. 15): `carbplan@hhs.gov`. A methodological enquiry does not imply federal partnership or endorsement.
+
+
 **Implementation statement:** The H1–H3 research metadata schema has been installed and technically checked **only on Neon PREVIEW**. No production migration, patient data import, clinical write, experimentally confirmed H1–H3 outcome, or public deployment of a study API has occurred.
